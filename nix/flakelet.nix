@@ -41,8 +41,7 @@
     let
       inherit (inputs.nixpkgs) pkgs lib;
       inherit (inputs.flakelet) name contracts;
-      nix-eval-jobs = pkgs.callPackage ../packages/nix-eval-jobs.nix { };
-      nixbot = pkgs.python3.pkgs.callPackage ../packages/nixbot.nix { inherit nix-eval-jobs; };
+      nixbot = pkgs.python3.pkgs.callPackage ../packages/nixbot.nix { };
       configFile = (pkgs.formats.json { }).generate "nixbot-config.json" options.config;
       inherit (options) listen;
       overUnixSocket = !lib.isInt listen;
@@ -92,8 +91,8 @@
           pkgs.bash
           pkgs.coreutils
           pkgs.bubblewrap
-          nix-eval-jobs
-          nix-eval-jobs.nix
+          pkgs.nix-eval-jobs
+          pkgs.nix-eval-jobs.nix
         ];
 
         # Remote builders need a HOME for ~/.ssh.
